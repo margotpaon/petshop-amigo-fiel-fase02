@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Produtos de qualidade para seu pet - rações, acessórios e higiene">
+    <title>Produtos - PetShop Amigo Fiel</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-heart-fill me-2"></i>
+                <span>PetShop Amigo Fiel</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menu de navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="produtos.html"><i class="bi bi-bag"></i> Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="servicos.html"><i class="bi bi-scissors"></i> Serviços</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="agendamento.html"><i class="bi bi-calendar-check"></i> Agendamento</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sobre.html"><i class="bi bi-info-circle"></i> Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contato.html"><i class="bi bi-envelope"></i> Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner -->
+    <div class="bg-primary text-white py-5">
+        <div class="container text-center">
+            <h1 class="display-4 mb-3"><i class="bi bi-bag-fill"></i> Nossos Produtos</h1>
+            <p class="lead">Confira nossa linha completa de produtos de qualidade para o seu pet!</p>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="container my-5">
+
+        <!-- Navegação por Categorias -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                    <a href="#acessorios" class="btn btn-outline-primary">
+                        <i class="bi bi-gift"></i> Acessórios
+                    </a>
+                    <a href="#racoes" class="btn btn-outline-success">
+                        <i class="bi bi-box"></i> Rações
+                    </a>
+                    <a href="#higiene" class="btn btn-outline-info">
+                        <i class="bi bi-droplet"></i> Higiene e Limpeza
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categoria 1: Acessórios -->
+        <section id="acessorios" class="mb-5">
+            <div class="text-center mb-4">
+                <h2 class="text-primary">
+                    <i class="bi bi-gift-fill"></i> Acessórios
+                </h2>
+                <p class="text-muted">Conforto e diversão para seu pet</p>
+            </div>
+            
+            <div class="row">
+                <!-- Produto 1 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow hover-card product-card">
+                        <img src="https://via.placeholder.com/600x400/4CAF50/ffffff?text=Cama+Pet+Confort" class="card-img-top" alt="Cama Pet Confort tamanho médio, macia e confortável para cães e gatos">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="card-title h5">Cama Pet Confort - Tamanho M</h3>
+                                <span class="badge bg-primary">Destaque</span>
+                            </div>
+                            
+                            <p class="card-text">Cama macia e confortável para cães e gatos de porte médio. Feita com material antialérgico e lavável. Proporciona o máximo conforto para o descanso do seu pet.</p>
+                            
+                            <h4 class="h6 mt-3 mb-2">Características:</h4>
+                            <ul class="list-unstyled small">
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Material: Algodão e espuma</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Dimensões: 60x50x15cm</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Lavável na máquina</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Cores: Azul, Rosa e Cinza</li>
+                            </ul>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h4 text-success mb-0">R$ 129,90</span>
+                                <button class="btn btn-primary" aria-label="Adicionar Cama Pet Confort ao carrinho">
+                                    <i class="bi bi-cart-plus"></i> Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow hover-card product-card">
+                        <img src="https://via.placeholder.com/600x400/FF9800/ffffff?text=Brinquedo+Mordedor" class="card-img-top" alt="Brinquedo Mordedor Resistente em formato de osso, borracha natural">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="card-title h5">Brinquedo Mordedor Resistente</h3>
+                                <span class="badge bg-warning text-dark">Novidade</span>
+                            </div>
+                            
+                            <p class="card-text">Brinquedo interativo em formato de osso, fabricado em borracha natural ultra resistente. Ideal para cães de todas as idades. Ajuda na saúde dental e entretenimento do pet.</p>
+                            
+                            <h4 class="h6 mt-3 mb-2">Características:</h4>
+                            <ul class="list-unstyled small">
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Material: Borracha natural</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Tamanho: 15cm</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Ultra resistente</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Não tóxico</li>
+                            </ul>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h4 text-success mb-0">R$ 24,90</span>
+                                <button class="btn btn-primary" aria-label="Adicionar Brinquedo Mordedor ao carrinho">
+                                    <i class="bi bi-cart-plus"></i> Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-5">
+
+        <!-- Categoria 2: Rações -->
+        <section id="racoes" class="mb-5">
+            <div class="text-center mb-4">
+                <h2 class="text-success">
+                    <i class="bi bi-box-fill"></i> Rações
+                </h2>
+                <p class="text-muted">Nutrição de qualidade para seu melhor amigo</p>
+            </div>
+            
+            <div class="row">
+                <!-- Produto 3 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow hover-card product-card">
+                        <img src="https://via.placeholder.com/600x400/2196F3/ffffff?text=Racao+Premium+Caes" class="card-img-top" alt="Ração Premium para Cães Adultos 15kg, super premium com ingredientes naturais">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="card-title h5">Ração Premium para Cães Adultos - 15kg</h3>
+                                <span class="badge bg-success">Mais Vendido</span>
+                            </div>
+                            
+                            <p class="card-text">Ração super premium para cães adultos de todas as raças. Formulada com ingredientes naturais, proteínas de alta qualidade e vitaminas essenciais. Promove pelagem brilhante e saúde digestiva.</p>
+                            
+                            <h4 class="h6 mt-3 mb-2">Características:</h4>
+                            <ul class="list-unstyled small">
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Peso: 15kg</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Proteína: 26%</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Sem corantes artificiais</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Enriquecida com ômega 3 e 6</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Validade: 12 meses</li>
+                            </ul>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h4 text-success mb-0">R$ 189,90</span>
+                                <button class="btn btn-success" aria-label="Adicionar Ração Premium para Cães ao carrinho">
+                                    <i class="bi bi-cart-plus"></i> Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow hover-card product-card">
+                        <img src="https://via.placeholder.com/600x400/9C27B0/ffffff?text=Racao+Premium+Gatos" class="card-img-top" alt="Ração Premium para Gatos 10kg, super premium com taurina e controle de pH">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="card-title h5">Ração Premium para Gatos - 10kg</h3>
+                                <span class="badge bg-success">Mais Vendido</span>
+                            </div>
+                            
+                            <p class="card-text">Ração super premium especialmente desenvolvida para gatos adultos. Com alto teor de proteínas animais, taurina e minerais essenciais. Ajuda no controle de bolas de pelo.</p>
+                            
+                            <h4 class="h6 mt-3 mb-2">Características:</h4>
+                            <ul class="list-unstyled small">
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Peso: 10kg</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Proteína: 32%</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Com taurina</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Controle de pH urinário</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Validade: 12 meses</li>
+                            </ul>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h4 text-success mb-0">R$ 169,90</span>
+                                <button class="btn btn-success" aria-label="Adicionar Ração Premium para Gatos ao carrinho">
+                                    <i class="bi bi-cart-plus"></i> Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-5">
+
+        <!-- Categoria 3: Higiene e Limpeza -->
+        <section id="higiene" class="mb-5">
+            <div class="text-center mb-4">
+                <h2 class="text-info">
+                    <i class="bi bi-droplet-fill"></i> Higiene e Limpeza
+                </h2>
+                <p class="text-muted">Produtos essenciais para higiene do seu pet</p>
+            </div>
+            
+            <div class="row">
+                <!-- Produto 5 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow hover-card product-card">
+                        <img src="https://via.placeholder.com/600x400/00BCD4/ffffff?text=Tapete+Higienico" class="card-img-top" alt="Tapete Higiênico Absorvente pacote com 30 unidades, 5 camadas absorventes">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="card-title h5">Tapete Higiênico Absorvente - 30 unidades</h3>
+                                <span class="badge bg-info">Econômico</span>
+                            </div>
+                            
+                            <p class="card-text">Tapetes higiênicos super absorventes com tecnologia anti-odor. Ideal para treinamento de filhotes ou pets que ficam muito tempo sozinhos. Possui camadas que impedem vazamentos.</p>
+                            
+                            <h4 class="h6 mt-3 mb-2">Características:</h4>
+                            <ul class="list-unstyled small">
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Quantidade: 30 unidades</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Dimensões: 60x60cm</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> 5 camadas absorventes</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Neutralizador de odores</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Base antiderrapante</li>
+                            </ul>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h4 text-success mb-0">R$ 54,90</span>
+                                <button class="btn btn-info" aria-label="Adicionar Tapete Higiênico ao carrinho">
+                                    <i class="bi bi-cart-plus"></i> Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 6 -->
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow hover-card product-card">
+                        <img src="https://via.placeholder.com/600x400/E91E63/ffffff?text=Fralda+Pet" class="card-img-top" alt="Fralda Descartável para Pets tamanho G, 12 unidades com alta absorção">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="card-title h5">Fralda Descartável para Pets - Tamanho G</h3>
+                                <span class="badge bg-danger">Promoção</span>
+                            </div>
+                            
+                            <p class="card-text">Fraldas descartáveis para cães de porte grande. Ideal para pets idosos, fêmeas no cio ou em recuperação pós-cirúrgica. Design anatômico com ajuste perfeito e confortável.</p>
+                            
+                            <h4 class="h6 mt-3 mb-2">Características:</h4>
+                            <ul class="list-unstyled small">
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Quantidade: 12 unidades</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Tamanho: G (cintura 55-75cm)</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Alta absorção</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Fitas ajustáveis</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Abertura para cauda</li>
+                            </ul>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h4 text-success mb-0">R$ 39,90</span>
+                                <button class="btn btn-info" aria-label="Adicionar Fralda para Pets ao carrinho">
+                                    <i class="bi bi-cart-plus"></i> Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Informações Adicionais -->
+        <div class="alert alert-primary" role="alert">
+            <h4 class="alert-heading"><i class="bi bi-info-circle"></i> Informações Importantes</h4>
+            <ul class="mb-0">
+                <li>Todos os produtos possuem garantia do fabricante</li>
+                <li>Aceitamos todas as formas de pagamento (cartão, PIX, dinheiro)</li>
+                <li>Consulte disponibilidade de entrega em sua região</li>
+                <li>Oferecemos orientação especializada na escolha dos produtos</li>
+            </ul>
+        </div>
+
+        <!-- Call to Action -->
+        <section class="bg-success text-white rounded p-5 text-center">
+            <h2 class="mb-3">Precisa de Ajuda para Escolher?</h2>
+            <p class="lead mb-4">Nossa equipe está pronta para orientar você na escolha ideal para seu pet</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="contato.html" class="btn btn-light btn-lg">
+                    <i class="bi bi-telephone"></i> Entre em Contato
+                </a>
+                <a href="agendamento.html" class="btn btn-warning btn-lg">
+                    <i class="bi bi-calendar-check"></i> Agendar Visita
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row">
+                <!-- Informações de Contato -->
+                <div class="col-md-4 mb-4">
+                    <h4><i class="bi bi-info-circle"></i> Informações</h4>
+                    <address>
+                        <p><i class="bi bi-geo-alt-fill"></i> Rua dos Pets, 123 - Centro<br>São Paulo - SP</p>
+                        <p><i class="bi bi-telephone-fill"></i> <a href="tel:1198765432" class="text-white text-decoration-none">(11) 98765-4321</a></p>
+                        <p><i class="bi bi-envelope-fill"></i> <a href="mailto:contato@petshopamigofiel.com.br" class="text-white text-decoration-none">contato@petshopamigofiel.com.br</a></p>
+                    </address>
+                </div>
+                
+                <!-- Links Rápidos -->
+                <div class="col-md-4 mb-4">
+                    <h4><i class="bi bi-link-45deg"></i> Links Rápidos</h4>
+                    <nav aria-label="Links rápidos do rodapé">
+                        <ul class="list-unstyled">
+                            <li><a href="index.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Início</a></li>
+                            <li><a href="servicos.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Serviços</a></li>
+                            <li><a href="agendamento.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Agendamento</a></li>
+                            <li><a href="sobre.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Sobre Nós</a></li>
+                            <li><a href="contato.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Contato</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <!-- Horário de Funcionamento -->
+                <div class="col-md-4 mb-4">
+                    <h4><i class="bi bi-clock-fill"></i> Horário</h4>
+                    <p>Segunda a Sexta: 8h às 18h<br>
+                    Sábado: 8h às 14h<br>
+                    Domingo: Fechado</p>
+                    <div class="mt-3">
+                        <h5>Redes Sociais</h5>
+                        <a href="#" class="text-white me-3" aria-label="Facebook do PetShop Amigo Fiel"><i class="bi bi-facebook" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-white me-3" aria-label="Instagram do PetShop Amigo Fiel"><i class="bi bi-instagram" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-white" aria-label="WhatsApp do PetShop Amigo Fiel"><i class="bi bi-whatsapp" style="font-size: 1.5rem;"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="bg-white">
+            
+            <div class="text-center">
+                <p>&copy; 2025 PetShop Amigo Fiel. Todos os direitos reservados.</p>
+                <p><small>Desenvolvido como projeto acadêmico - Fase 2</small></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript Customizado -->
+    <script src="script.js"></script>
+</body>
+</html>

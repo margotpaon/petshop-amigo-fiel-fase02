@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agende banho e tosa para seu pet no PetShop Amigo Fiel">
+    <title>Agendamento - PetShop Amigo Fiel</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-heart-fill me-2"></i>
+                <span>PetShop Amigo Fiel</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menu de navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="produtos.html"><i class="bi bi-bag"></i> Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="servicos.html"><i class="bi bi-scissors"></i> Serviços</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="agendamento.html"><i class="bi bi-calendar-check"></i> Agendamento</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sobre.html"><i class="bi bi-info-circle"></i> Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contato.html"><i class="bi bi-envelope"></i> Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Alerta de Horário -->
+    <div class="container mt-3">
+        <div id="alertaHorario" class="alert" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <!-- Cabeçalho -->
+                <div class="text-center mb-5">
+                    <h1 class="display-5"><i class="bi bi-calendar-heart"></i> Agendamento de Serviços</h1>
+                    <p class="lead text-muted">Preencha o formulário abaixo para agendar banho e tosa para seu pet</p>
+                </div>
+
+                <!-- Formulário de Agendamento -->
+                <form id="formAgendamento" class="needs-validation" novalidate>
+                    
+                    <!-- SEÇÃO 1: Dados do Cliente -->
+                    <fieldset class="border rounded p-4 mb-4 appointment-card">
+                        <legend class="h4 text-primary mb-4">
+                            <i class="bi bi-person-fill"></i> Dados do Cliente
+                        </legend>
+                        
+                        <div class="row">
+                            <!-- Nome Completo -->
+                            <div class="col-md-12 mb-3">
+                                <label for="nomeCliente" class="form-label required">Nome Completo</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="nomeCliente" 
+                                    name="nomeCliente"
+                                    placeholder="Digite seu nome completo"
+                                    required
+                                    minlength="3"
+                                    maxlength="100"
+                                    aria-describedby="nomeHelp">
+                                <div class="invalid-feedback">
+                                    Por favor, informe seu nome completo (mínimo 3 caracteres).
+                                </div>
+                                <small id="nomeHelp" class="form-text text-muted">
+                                    Informe seu nome completo como consta nos documentos
+                                </small>
+                            </div>
+
+                            <!-- CPF -->
+                            <div class="col-md-6 mb-3">
+                                <label for="cpf" class="form-label required">CPF</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="cpf" 
+                                    name="cpf"
+                                    placeholder="000.000.000-00"
+                                    required
+                                    maxlength="14"
+                                    aria-describedby="cpfHelp">
+                                <div class="invalid-feedback">
+                                    Por favor, informe um CPF válido.
+                                </div>
+                            </div>
+
+                            <!-- Sexo -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label required">Sexo</label>
+                                <div class="mt-2">
+                                    <div class="form-check form-check-inline">
+                                        <input 
+                                            class="form-check-input" 
+                                            type="radio" 
+                                            name="sexo" 
+                                            id="sexoMasculino" 
+                                            value="masculino"
+                                            required>
+                                        <label class="form-check-label" for="sexoMasculino">
+                                            Masculino
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input 
+                                            class="form-check-input" 
+                                            type="radio" 
+                                            name="sexo" 
+                                            id="sexoFeminino" 
+                                            value="feminino"
+                                            required>
+                                        <label class="form-check-label" for="sexoFeminino">
+                                            Feminino
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input 
+                                            class="form-check-input" 
+                                            type="radio" 
+                                            name="sexo" 
+                                            id="sexoOutro" 
+                                            value="outro"
+                                            required>
+                                        <label class="form-check-label" for="sexoOutro">
+                                            Outro
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- E-mail -->
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label required">E-mail</label>
+                                <input 
+                                    type="email" 
+                                    class="form-control" 
+                                    id="email" 
+                                    name="email"
+                                    placeholder="seu@email.com"
+                                    required
+                                    aria-describedby="emailHelp">
+                                <div class="invalid-feedback">
+                                    Por favor, informe um e-mail válido.
+                                </div>
+                            </div>
+
+                            <!-- Telefone -->
+                            <div class="col-md-6 mb-3">
+                                <label for="telefone" class="form-label required">Telefone/Celular</label>
+                                <input 
+                                    type="tel" 
+                                    class="form-control" 
+                                    id="telefone" 
+                                    name="telefone"
+                                    placeholder="(00) 00000-0000"
+                                    required
+                                    maxlength="15">
+                                <div class="invalid-feedback">
+                                    Por favor, informe um telefone válido.
+                                </div>
+                            </div>
+
+                            <!-- Endereço -->
+                            <div class="col-md-9 mb-3">
+                                <label for="endereco" class="form-label required">Endereço</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="endereco" 
+                                    name="endereco"
+                                    placeholder="Rua, Avenida, etc."
+                                    required>
+                                <div class="invalid-feedback">
+                                    Por favor, informe seu endereço.
+                                </div>
+                            </div>
+
+                            <!-- Número -->
+                            <div class="col-md-3 mb-3">
+                                <label for="numero" class="form-label required">Número</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="numero" 
+                                    name="numero"
+                                    placeholder="Nº"
+                                    required>
+                                <div class="invalid-feedback">
+                                    Obrigatório
+                                </div>
+                            </div>
+
+                            <!-- Complemento -->
+                            <div class="col-md-4 mb-3">
+                                <label for="complemento" class="form-label">Complemento</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="complemento" 
+                                    name="complemento"
+                                    placeholder="Apto, Bloco, etc.">
+                            </div>
+
+                            <!-- Bairro -->
+                            <div class="col-md-4 mb-3">
+                                <label for="bairro" class="form-label required">Bairro</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="bairro" 
+                                    name="bairro"
+                                    placeholder="Bairro"
+                                    required>
+                                <div class="invalid-feedback">
+                                    Informe o bairro
+                                </div>
+                            </div>
+
+                            <!-- Cidade -->
+                            <div class="col-md-4 mb-3">
+                                <label for="cidade" class="form-label required">Cidade</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="cidade" 
+                                    name="cidade"
+                                    placeholder="Cidade"
+                                    required>
+                                <div class="invalid-feedback">
+                                    Informe a cidade
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- SEÇÃO 2: Dados do Pet -->
+                    <fieldset class="border rounded p-4 mb-4 appointment-card">
+                        <legend class="h4 text-success mb-4">
+                            <i class="bi bi-heart-fill"></i> Dados do Pet
+                        </legend>
+                        
+                        <div class="row">
+                            <!-- Nome do Pet -->
+                            <div class="col-md-6 mb-3">
+                                <label for="nomePet" class="form-label required">Nome do Pet</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="nomePet" 
+                                    name="nomePet"
+                                    placeholder="Nome do seu pet"
+                                    required
+                                    minlength="2"
+                                    maxlength="50">
+                                <div class="invalid-feedback">
+                                    Por favor, informe o nome do seu pet.
+                                </div>
+                            </div>
+
+                            <!-- Espécie -->
+                            <div class="col-md-6 mb-3">
+                                <label for="especie" class="form-label required">Espécie</label>
+                                <select class="form-select" id="especie" name="especie" required>
+                                    <option value="" selected>Selecione...</option>
+                                    <option value="cao">Cão</option>
+                                    <option value="gato">Gato</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Por favor, selecione a espécie.
+                                </div>
+                            </div>
+
+                            <!-- Raça -->
+                            <div class="col-md-6 mb-3">
+                                <label for="raca" class="form-label required">Raça</label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="raca" 
+                                    name="raca"
+                                    placeholder="Ex: Labrador, Persa, SRD..."
+                                    required
+                                    maxlength="50">
+                                <div class="invalid-feedback">
+                                    Por favor, informe a raça do pet.
+                                </div>
+                            </div>
+
+                            <!-- Idade -->
+                            <div class="col-md-6 mb-3">
+                                <label for="idadePet" class="form-label required">Idade do Pet</label>
+                                <input 
+                                    type="number" 
+                                    class="form-control" 
+                                    id="idadePet" 
+                                    name="idadePet"
+                                    placeholder="Idade em anos"
+                                    required
+                                    min="0"
+                                    max="30"
+                                    step="1">
+                                <div class="invalid-feedback">
+                                    Por favor, informe a idade do pet (0 a 30 anos).
+                                </div>
+                            </div>
+
+                            <!-- Porte do Pet -->
+                            <div class="col-md-6 mb-3">
+                                <label for="portePet" class="form-label required">Porte do Pet</label>
+                                <select class="form-select" id="portePet" name="portePet" required>
+                                    <option value="" selected>Selecione o porte...</option>
+                                    <option value="pequeno">Pequeno (até 10kg)</option>
+                                    <option value="medio">Médio (10kg a 25kg)</option>
+                                    <option value="grande">Grande (25kg a 40kg)</option>
+                                    <option value="gigante">Gigante (acima de 40kg)</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Por favor, selecione o porte do pet.
+                                </div>
+                            </div>
+
+                            <!-- Sexo do Pet -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label required">Sexo do Pet</label>
+                                <div class="mt-2">
+                                    <div class="form-check form-check-inline">
+                                        <input 
+                                            class="form-check-input" 
+                                            type="radio" 
+                                            name="sexoPet" 
+                                            id="sexoPetMacho" 
+                                            value="macho"
+                                            required>
+                                        <label class="form-check-label" for="sexoPetMacho">
+                                            Macho
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input 
+                                            class="form-check-input" 
+                                            type="radio" 
+                                            name="sexoPet" 
+                                            id="sexoPetFemea" 
+                                            value="femea"
+                                            required>
+                                        <label class="form-check-label" for="sexoPetFemea">
+                                            Fêmea
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Observações sobre o Pet -->
+                            <div class="col-md-12 mb-3">
+                                <label for="observacoesPet" class="form-label">Observações Especiais</label>
+                                <textarea 
+                                    class="form-control" 
+                                    id="observacoesPet" 
+                                    name="observacoesPet"
+                                    rows="3"
+                                    maxlength="500"
+                                    placeholder="Informe se o pet tem alguma condição especial, comportamento, alergias, etc."></textarea>
+                                <small class="form-text text-muted">
+                                    Opcional - Máximo 500 caracteres
+                                </small>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- SEÇÃO 3: Serviço e Agendamento -->
+                    <fieldset class="border rounded p-4 mb-4 appointment-card">
+                        <legend class="h4 text-warning mb-4">
+                            <i class="bi bi-scissors"></i> Serviço e Agendamento
+                        </legend>
+                        
+                        <div class="row">
+                            <!-- Tipo de Serviço -->
+                            <div class="col-md-12 mb-3">
+                                <label for="tipoServico" class="form-label required">Tipo de Serviço</label>
+                                <select class="form-select" id="tipoServico" name="tipoServico" required>
+                                    <option value="" selected>Selecione o serviço...</option>
+                                    <option value="banho-tosa">Banho e Tosa Completo</option>
+                                    <option value="banho">Apenas Banho</option>
+                                    <option value="tosa">Apenas Tosa</option>
+                                    <option value="tosa-higienica">Tosa Higiênica</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Por favor, selecione o tipo de serviço.
+                                </div>
+                            </div>
+
+                            <!-- Tele-busca -->
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label required">Opção de Atendimento</label>
+                                <div class="mt-2">
+                                    <div class="form-check">
+                                        <input 
+                                            class="form-check-input" 
+                                            type="radio" 
+                                            name="telebusca" 
+                                            id="telebuscaNao" 
+                                            value="nao"
+                                            required>
+                                        <label class="form-check-label" for="telebuscaNao">
+                                            <strong>Levar e buscar na loja</strong> - Eu levarei meu pet até a loja
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input 
+                                            class="form-check-input" 
+                                            type="radio" 
+                                            name="telebusca" 
+                                            id="telebuscaSim" 
+                                            value="sim"
+                                            required>
+                                        <label class="form-check-label" for="telebuscaSim">
+                                            <strong>Tele-busca</strong> - Buscamos e entregamos seu pet em casa (taxa adicional)
+                                        </label>
+                                    </div>
+                                </div>
+                                <small class="form-text text-muted">
+                                    <i class="bi bi-info-circle"></i> O serviço de tele-busca está disponível para a região metropolitana
+                                </small>
+                            </div>
+
+                            <!-- Data do Agendamento -->
+                            <div class="col-md-6 mb-3">
+                                <label for="dataAgendamento" class="form-label required">Data do Agendamento</label>
+                                <input 
+                                    type="date" 
+                                    class="form-control" 
+                                    id="dataAgendamento" 
+                                    name="dataAgendamento"
+                                    required
+                                    aria-describedby="dataHelp">
+                                <div class="invalid-feedback">
+                                    Por favor, selecione uma data.
+                                </div>
+                                <small id="dataHelp" class="form-text text-muted">
+                                    <i class="bi bi-exclamation-triangle"></i> Não atendemos aos domingos
+                                </small>
+                            </div>
+
+                            <!-- Horário -->
+                            <div class="col-md-6 mb-3">
+                                <label for="horaAgendamento" class="form-label required">Horário</label>
+                                <input 
+                                    type="time" 
+                                    class="form-control" 
+                                    id="horaAgendamento" 
+                                    name="horaAgendamento"
+                                    required
+                                    min="08:00"
+                                    max="18:00"
+                                    aria-describedby="horaHelp">
+                                <div class="invalid-feedback">
+                                    Por favor, selecione um horário.
+                                </div>
+                                <small id="horaHelp" class="form-text text-muted">
+                                    Seg-Sex: 8h às 18h | Sáb: 8h às 14h
+                                </small>
+                            </div>
+
+                            <!-- Período Preferencial -->
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Período Preferencial (opcional)</label>
+                                <div class="mt-2">
+                                    <div class="form-check form-check-inline">
+                                        <input 
+                                            class="form-check-input" 
+                                            type="checkbox" 
+                                            id="periodoManha" 
+                                            name="periodo[]"
+                                            value="manha">
+                                        <label class="form-check-label" for="periodoManha">
+                                            Manhã
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input 
+                                            class="form-check-input" 
+                                            type="checkbox" 
+                                            id="periodoTarde" 
+                                            name="periodo[]"
+                                            value="tarde">
+                                        <label class="form-check-label" for="periodoTarde">
+                                            Tarde
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Valor Total -->
+                            <div class="col-md-12 mb-3">
+                                <div class="alert alert-info">
+                                    <h5 class="alert-heading">
+                                        <i class="bi bi-calculator"></i> Valor Estimado do Serviço:
+                                    </h5>
+                                    <hr>
+                                    <p id="precoTotal" class="h5 text-muted mb-0">Selecione o porte do pet para calcular</p>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- SEÇÃO 4: Termos e Condições -->
+                    <fieldset class="border rounded p-4 mb-4">
+                        <legend class="h5 text-danger mb-3">
+                            <i class="bi bi-file-text"></i> Termos e Condições
+                        </legend>
+                        
+                        <div class="form-check mb-3">
+                            <input 
+                                class="form-check-input" 
+                                type="checkbox" 
+                                id="termoVacinacao" 
+                                name="termoVacinacao"
+                                required>
+                            <label class="form-check-label" for="termoVacinacao">
+                                Confirmo que meu pet está com a <strong>carteira de vacinação atualizada</strong> (V10/V8 e antirrábica) *
+                            </label>
+                            <div class="invalid-feedback">
+                                Você deve confirmar que o pet está vacinado.
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input 
+                                class="form-check-input" 
+                                type="checkbox" 
+                                id="termoVermifugacao" 
+                                name="termoVermifugacao"
+                                required>
+                            <label class="form-check-label" for="termoVermifugacao">
+                                Confirmo que meu pet está com <strong>vermifugação em dia</strong> (últimos 3 meses) *
+                            </label>
+                            <div class="invalid-feedback">
+                                Você deve confirmar a vermifugação.
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input 
+                                class="form-check-input" 
+                                type="checkbox" 
+                                id="termoResponsabilidade" 
+                                name="termoResponsabilidade"
+                                required>
+                            <label class="form-check-label" for="termoResponsabilidade">
+                                Declaro que as informações fornecidas são verdadeiras e assumo <strong>total responsabilidade</strong> pelo meu pet *
+                            </label>
+                            <div class="invalid-feedback">
+                                Você deve aceitar os termos de responsabilidade.
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input 
+                                class="form-check-input" 
+                                type="checkbox" 
+                                id="termoPrivacidade" 
+                                name="termoPrivacidade"
+                                required>
+                            <label class="form-check-label" for="termoPrivacidade">
+                                Li e aceito a <a href="#" target="_blank">Política de Privacidade</a> e os <a href="#" target="_blank">Termos de Uso</a> *
+                            </label>
+                            <div class="invalid-feedback">
+                                Você deve aceitar a política de privacidade.
+                            </div>
+                        </div>
+
+                        <small class="form-text text-muted">
+                            <i class="bi bi-info-circle"></i> Campos marcados com * são obrigatórios
+                        </small>
+                    </fieldset>
+
+                    <!-- Botões de Ação -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="reset" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-x-circle"></i> Limpar Formulário
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Confirmar Agendamento
+                        </button>
+                    </div>
+
+                </form>
+
+                <!-- Informações Adicionais -->
+                <div class="alert alert-warning mt-4" role="alert">
+                    <h5 class="alert-heading"><i class="bi bi-exclamation-triangle"></i> Importante!</h5>
+                    <ul class="mb-0">
+                        <li>O agendamento será confirmado por nossa equipe através do telefone ou e-mail informado</li>
+                        <li>Você receberá um e-mail de confirmação em até 24 horas</li>
+                        <li>Em caso de cancelamento, avise com 24h de antecedência</li>
+                        <li>Traga a carteira de vacinação no dia do atendimento</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4><i class="bi bi-info-circle"></i> Informações</h4>
+                    <address>
+                        <p><i class="bi bi-geo-alt-fill"></i> Rua dos Pets, 123 - Centro<br>São Paulo - SP</p>
+                        <p><i class="bi bi-telephone-fill"></i> <a href="tel:1198765432" class="text-white text-decoration-none">(11) 98765-4321</a></p>
+                        <p><i class="bi bi-envelope-fill"></i> <a href="mailto:contato@petshopamigofiel.com.br" class="text-white text-decoration-none">contato@petshopamigofiel.com.br</a></p>
+                    </address>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h4><i class="bi bi-link-45deg"></i> Links Rápidos</h4>
+                    <nav aria-label="Links rápidos do rodapé">
+                        <ul class="list-unstyled">
+                            <li><a href="index.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Início</a></li>
+                            <li><a href="produtos.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Produtos</a></li>
+                            <li><a href="servicos.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Serviços</a></li>
+                            <li><a href="sobre.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Sobre Nós</a></li>
+                            <li><a href="contato.html" class="text-white text-decoration-none"><i class="bi bi-chevron-right"></i> Contato</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h4><i class="bi bi-clock-fill"></i> Horário</h4>
+                    <p>Segunda a Sexta: 8h às 18h<br>
+                    Sábado: 8h às 14h<br>
+                    Domingo: Fechado</p>
+                    <div class="mt-3">
+                        <h5>Redes Sociais</h5>
+                        <a href="#" class="text-white me-3" aria-label="Facebook do PetShop Amigo Fiel"><i class="bi bi-facebook" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-white me-3" aria-label="Instagram do PetShop Amigo Fiel"><i class="bi bi-instagram" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-white" aria-label="WhatsApp do PetShop Amigo Fiel"><i class="bi bi-whatsapp" style="font-size: 1.5rem;"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="bg-white">
+            
+            <div class="text-center">
+                <p>&copy; 2025 PetShop Amigo Fiel. Todos os direitos reservados.</p>
+                <p><small>Desenvolvido como projeto acadêmico - Fase 2</small></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript Customizado -->
+    <script src="script.js"></script>
+</body>
+</html>
